@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* offset anchored sections for the sticky header */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #211b17;
+    color: #faf6ef;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+
+  /* Respect reduced-motion preferences for all reveal animations */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .display-balance {
+    text-wrap: balance;
+  }
+
+  /* Subtle premium grain/gradient veil used on dark sections */
+  .veil-dark {
+    background-image:
+      radial-gradient(80% 120% at 15% 0%, rgba(178, 96, 73, 0.18) 0%, transparent 55%),
+      radial-gradient(70% 120% at 100% 100%, rgba(110, 119, 99, 0.16) 0%, transparent 55%);
+  }
+
+  .hairline {
+    @apply border-ink/10;
+  }
+}
